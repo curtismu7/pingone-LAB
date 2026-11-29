@@ -1,3 +1,2 @@
-# sha256 of the files apps copy unchanged into web/src/mode-modal/. Re-pin: shasum -a 256 ModeModal.jsx mode-modal.css
-4cb218e787af1823be4db7129563fcbd01f2d898b6c48f5219ea16f89d202765  ModeModal.jsx
-7d16164802521e3d1a1c8d84cbba73c45429fd6d797961f87acabe6022e01037  mode-modal.css
+3ead951f5ad1405b01e622ea5e18ea79ebdf3a9e545c6c04513b623a0834b1e4  ModeModal.jsx
+5f5133e09f272574afb028ea02900291458c1ecd2c408df859b04dffdc6ac975  mode-modal.css

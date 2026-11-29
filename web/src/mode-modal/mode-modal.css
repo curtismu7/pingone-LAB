@@ -11,6 +11,8 @@
 }
 .mode-modal {
   max-width: 28rem;
+  max-height: 100%;
+  overflow-y: auto;
   padding: 24px 28px;
   border: 1px solid var(--border, #556070);
   border-top: 6px solid var(--accent, #d20e0f);

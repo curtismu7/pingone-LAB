@@ -7,10 +7,12 @@ import "./mode-modal.css";
 // flashes MOCK while its /api/info is in flight (undefined still reads as MOCK). Vendored, never imported across repos.
 const seenKey = (prefix, mode) => `${prefix}-seen-${mode}`;
 // When sessionStorage is blocked (private window) the "seen" flag lives in memory for this page load, so a changing key or mode does not re-show it.
-// Memory is read only when storage itself throws, so a test that clears sessionStorage still gets a fresh modal.
+// A key lands in memory only when the storage WRITE throws (full quota, some private modes: reads can still work), so a test that clears
+// sessionStorage between runs still gets a fresh modal. Memory is consulted whenever storage does not say "seen".
 const memory = new Set();
 const wasSeen = (prefix, mode) => {
-  try { return sessionStorage.getItem(seenKey(prefix, mode)) === "1"; } catch { return memory.has(seenKey(prefix, mode)); }
+  try { if (sessionStorage.getItem(seenKey(prefix, mode)) === "1") return true; } catch { /* blocked: fall through to memory */ }
+  return memory.has(seenKey(prefix, mode));
 };
 const markSeen = (prefix, mode) => {
   try { sessionStorage.setItem(seenKey(prefix, mode), "1"); } catch { memory.add(seenKey(prefix, mode)); }
