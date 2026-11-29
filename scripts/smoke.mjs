@@ -63,7 +63,7 @@ try {
   };
 
   await page.goto(`${lab.base}/#/`);
-  // The Real-or-mock modal says MOCK with a "not known yet" line until the page has read the lab's config, so wait for the Mock line.
+  // The Real-or-mock modal stays hidden until the page has read the lab's config, so wait for the Mock line.
   note(await page.locator('[data-testid="mode-modal"][data-mode="mock"]').filter({ hasText: 'A simulated PingOne inside this lab' }).waitFor({ timeout: 15000 }).then(() => true, () => false), 'starts in Mock: the page opens on the MOCK modal');
   // Got it closes it (it would cover every click below), and a reload in the same session does not bring it back or show a simulation banner.
   await page.getByTestId('mode-modal-ok').click();

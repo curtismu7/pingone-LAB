@@ -20,11 +20,10 @@ export function parseRoute(hash) {
 }
 
 // Rule 2 (amended 2026-11-28): the Real-or-mock modal says which mode the lab is in and what that means (it replaced the banner).
-// Until /api/config has answered it says MOCK with the "unknown" line; Live is this lab's word for REAL, and Live with no environment set is "off".
+// Until /api/config has answered (or when it failed) the modal shows nothing (mode={null}); Live is this lab's word for REAL, and Live with no environment set is "off".
 export const MODE_LINES = {
-  unknown: 'The lab server has not said which mode this is yet, so treat everything as simulated until it does.',
   mock: 'A simulated PingOne inside this lab. Nothing leaves this machine.',
-  live: (issuer) => `Every call goes to your PingOne environment at ${issuer}. Nothing here is simulated.`,
+  live: (issuer) => `Every call goes to your PingOne environment at ${issuer} and its answers are real. The diagrams and their Simulate walkthrough are illustrations.`,
   off: 'Live, not connected: set your PingOne environment in Settings, or switch to Mock.',
 };
 
@@ -204,7 +203,7 @@ export default function App() {
       <footer className="foot">
         <p>Live tokens are shown masked (first 6 and last 4 characters) and mock tokens whole, each with its decoded header and claims; secrets never leave the lab server. <a href="#/settings">Settings</a></p>
       </footer>
-      <ModeModal mode={config && config.mode !== 'mock' ? 'real' : 'mock'} lines={{ mock: config ? MODE_LINES.mock : MODE_LINES.unknown, real: config?.issuer ? MODE_LINES.live(config.issuer) : MODE_LINES.off }} storageKey="p1l-mode" />
+      <ModeModal mode={config ? (config.mode !== 'mock' ? 'real' : 'mock') : null} lines={{ mock: MODE_LINES.mock, real: config?.issuer ? MODE_LINES.live(config.issuer) : MODE_LINES.off }} storageKey="p1l-mode" />
     </div>
   );
 }

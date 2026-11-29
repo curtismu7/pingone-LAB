@@ -20,7 +20,7 @@
     {
       "id": "mock-live",
       "term": "Mock and Live",
-      "definition": "Mock runs every card against a simulated PingOne inside the lab; nothing leaves the machine and every token is labelled mock. Live talks to the PingOne environment you set in Settings, and only to it. The header toggle and the banner always say which one is on."
+      "definition": "Mock runs every card against a simulated PingOne inside the lab; nothing leaves the machine and every token is labelled mock. Live talks to the PingOne environment you set in Settings, and only to it. The header toggle and the MOCK or REAL pop-up always say which one is on."
     },
     {
       "id": "advertised-only",

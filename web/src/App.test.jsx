@@ -13,7 +13,7 @@ const go = (hash) => { window.location.hash = hash; };
 beforeEach(() => { go('#/'); });
 afterEach(() => { vi.unstubAllGlobals(); });
 
-// Hold GET /api/config on a promise (the page shows MOCK until it answers); call after mockServer, which installs the fetch it wraps.
+// Hold GET /api/config on a promise (the page shows no modal until it answers); call after mockServer, which installs the fetch it wraps.
 function holdConfig() {
   let release; const held = new Promise((r) => { release = r; });
   const inner = globalThis.fetch;
@@ -23,19 +23,16 @@ function holdConfig() {
 const MOCK_CONFIG = (routes) => ({ ...routes, 'GET /api/config': { ...routes['GET /api/config'], issuer: 'https://auth.pingone-mock.invalid/e/as', mode: 'mock' } });
 
 describe('Real-or-mock modal (rule 2)', () => {
-  it('has a line for live with the issuer, live not connected, mock, and not known yet', () => {
-    expect(MODE_LINES.live(ISSUER)).toBe(`Every call goes to your PingOne environment at ${ISSUER}. Nothing here is simulated.`);
+  it('has a line for live with the issuer, live not connected, and mock', () => {
+    expect(MODE_LINES.live(ISSUER)).toBe(`Every call goes to your PingOne environment at ${ISSUER} and its answers are real. The diagrams and their Simulate walkthrough are illustrations.`);
     expect(MODE_LINES.off).toBe('Live, not connected: set your PingOne environment in Settings, or switch to Mock.');
     expect(MODE_LINES.mock).toBe('A simulated PingOne inside this lab. Nothing leaves this machine.');
-    expect(MODE_LINES.unknown).toMatch(/has not said which mode/);
   });
-  it('opens on MOCK with the unknown line before /api/config answers, then the Mock line; Got it closes it for the session', async () => {
+  it('shows no modal before /api/config answers, then the Mock line; Got it closes it for the session', async () => {
     mockServer(MOCK_CONFIG(BASE_ROUTES()));
     const { release } = holdConfig();
     const { unmount } = render(<App />);
-    const early = screen.getByTestId('mode-modal');
-    expect(early).toHaveAttribute('data-mode', 'mock');
-    expect(early).toHaveTextContent(MODE_LINES.unknown);
+    expect(screen.queryByTestId('mode-modal')).toBeNull();
     release();
     await waitFor(() => expect(screen.getByTestId('mode-modal')).toHaveTextContent(MODE_LINES.mock));
     expect(screen.getByTestId('mode-modal')).toHaveTextContent('MOCK');
@@ -55,11 +52,11 @@ describe('Real-or-mock modal (rule 2)', () => {
     await userEvent.keyboard('{Escape}');
     expect(screen.queryByTestId('mode-modal')).toBeNull();
   });
-  it('a lab that is already Live shows MOCK until /api/config answers, then REAL with the issuer', async () => {
+  it('a lab that is already Live shows nothing until /api/config answers, then REAL with the issuer', async () => {
     mockServer(BASE_ROUTES());
     const { release } = holdConfig();
     render(<App />);
-    expect(screen.getByTestId('mode-modal')).toHaveAttribute('data-mode', 'mock');
+    expect(screen.queryByTestId('mode-modal')).toBeNull();
     release();
     await waitFor(() => expect(screen.getByTestId('mode-modal')).toHaveAttribute('data-mode', 'real'));
     expect(screen.getByTestId('mode-modal')).toHaveTextContent('REAL');
@@ -71,12 +68,11 @@ describe('Real-or-mock modal (rule 2)', () => {
     await waitFor(() => expect(screen.getByTestId('mode-modal')).toHaveAttribute('data-mode', 'real'));
     expect(screen.getByTestId('mode-modal')).toHaveTextContent(MODE_LINES.off);
   });
-  it('shows MOCK, not a Real claim, when the lab server cannot be reached', async () => {
+  it('shows no modal, neither MOCK nor a Real claim, when the lab server cannot be reached', async () => {
     vi.stubGlobal('fetch', () => Promise.reject(new Error('down')));
     render(<App />);
     expect(await screen.findByRole('alert')).toHaveTextContent(/Could not load the lab/);
-    expect(screen.getByTestId('mode-modal')).toHaveAttribute('data-mode', 'mock');
-    expect(screen.getByTestId('mode-modal')).toHaveTextContent(MODE_LINES.unknown);
+    expect(screen.queryByTestId('mode-modal')).toBeNull();
   });
   it('there is no simulation banner on any view; the mode badge and toggle stay in presenter mode', async () => {
     mockServer(MOCK_CONFIG(BASE_ROUTES()));
