@@ -34,9 +34,9 @@ test('cards say which settings are missing, in shelf order', async () => {
   } finally { await lab.close(); }
 });
 
-test('stories: three verticals, every pack tells every card, no undefined token', async () => {
+test('stories: four verticals, every pack tells every card, no undefined token', async () => {
   const stories = loadStories();
-  assert.deepEqual(VERTICALS, ['banking', 'healthcare', 'retail']);
+  assert.deepEqual(VERTICALS, ['airlines', 'banking', 'healthcare', 'retail']);
   for (const v of VERTICALS) {
     const s = renderStory(v);
     assert.deepEqual(Object.keys(s.cards).sort(), [...stories.common.cards].sort());
@@ -47,10 +47,10 @@ test('stories: three verticals, every pack tells every card, no undefined token'
   }
   assert.throws(() => fill('Hi {{cast.nobody}}', { user: 'x' }), StoryError);
   assert.throws(() => renderStory('__proto__'), StoryError);
-  assert.equal(verticalList().length, 3);
+  assert.equal(verticalList().length, 4);
   const lab = await startLab();
   try {
-    assert.equal((await lab.call('GET', '/api/stories')).data.default, 'banking');
+    assert.equal((await lab.call('GET', '/api/stories')).data.default, 'airlines');
     assert.match((await lab.call('GET', '/api/stories/retail')).data.cards.clientCredentials, /Copperline/);
     assert.equal((await lab.call('GET', '/api/stories/nope')).status, 404);
   } finally { await lab.close(); }
