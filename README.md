@@ -15,6 +15,12 @@ advertises), plus a Protocol Playground. Each card shows every request and respo
 server. The page background is the Ping dark blue so it is never confused with the PingFederate LAB (see "Look").
 Rules: `~/Development/STANDALONE-RULES-FOR-AGENTS.md` and `~/Development/STANDALONE-CSS-STANDARD.md`.
 
+## Default story
+
+The shelf tells its stories as **AirGuard Airlines**, a fictional airline (vertical `airlines`, the default). The Banking, Healthcare and Retail
+stories stay selectable on the shelf, or by `vertical` in `customer.config.json` (copy `customer.config.example.json`); an unknown
+value falls back to `airlines`. Story packs are `stories/<vertical>.json`; the protocol cards and the mock user `alice` are unchanged.
+
 ## What is simulated
 
 - **Mock mode:** a simulated PingOne runs inside the lab (`server/src/mockp1.js`, on the `.invalid` host
