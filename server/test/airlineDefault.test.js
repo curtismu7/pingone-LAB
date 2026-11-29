@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { startLab } from './helpers.js';
 import { DEFAULTS, VERTICALS, CAST_KEYS, validateConfig } from '../src/customer.js';
 import { loadStories, renderStory, verticalList, tokensIn, StoryError, WORD_KEYS } from '../src/stories.js';
-import { EXPLAIN } from '../../web/src/content.js';
+import { EXPLAIN, SPEC } from '../../web/src/content.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const readRoot = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
@@ -19,10 +19,13 @@ const RETIRED = /Meridian Air|meridianair|Skyline Air|Northwind Air|Meridian Jou
 // Finance, health and retail wording that must not show in the airline run.
 const OTHER_DOMAIN = /\bbank|payments? service|\bledger\b|\bpatient|clinic|pharmacy|\bshop|warehouse|\bstore\b/i;
 
-// Everything the default page says about the story: the intro, every card line, every card's example, the example config.
+const specText = () => Object.values(SPEC).flatMap((s) => [s.solves, s.example, s.agents]);
+
+// Everything the default page says about the story: the intro, every card line, the explain paragraphs, every flow's spec note
+// (SpecNote renders SPEC under every pack, so it must stay vertical-neutral), the example config.
 function airlineRunText(story) {
   return [...story.intro, ...Object.values(story.cards), ...Object.values(story.cast), story.label,
-    ...Object.values(EXPLAIN), readRoot('customer.config.example.json')].join('\n');
+    ...Object.values(EXPLAIN), ...specText(), readRoot('customer.config.example.json')].join('\n');
 }
 
 test('the default vertical is airlines; four packs, each telling every card; the three older packs are still selectable', () => {
@@ -75,6 +78,15 @@ test('the old packs keep their own brand, and no pack but airlines names AirGuar
   assert.match(renderStory('healthcare').intro[0], /^Ridgeview Clinic/);
   assert.match(renderStory('retail').intro[0], /^Copperline Outfitters/);
   for (const v of ['banking', 'healthcare', 'retail']) assert.doesNotMatch(JSON.stringify(renderStory(v)), /AirGuard/, v);
+});
+
+test('the spec notes are shared by every pack, so they carry no airline wording and no other pack\'s brand or domain', () => {
+  const text = specText().join('\n');
+  assert.ok(text.length > 500, 'the sweep reads the real SPEC text');
+  assert.doesNotMatch(text, /AirGuard|airline|flight|booking|passenger|check-in|boarding/i, 'airline wording in a shared spec note');
+  assert.doesNotMatch(text, OTHER_BRANDS);
+  assert.doesNotMatch(text, OTHER_DOMAIN);
+  assert.doesNotMatch(text, RETIRED);
 });
 
 test('retired names stay out of the airline files (guard)', () => {
