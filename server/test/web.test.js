@@ -10,7 +10,7 @@ import { createApp } from '../src/app.js';
 import { renderStory, loadStories, fill, tokensIn, StoryError, verticalList } from '../src/stories.js';
 import { validateConfig, VERTICALS, CAST_KEYS } from '../src/customer.js';
 
-test('config: branding, vocabulary and the issuer for the banner; no secret', async () => {
+test('config: branding, vocabulary and the issuer for the mode modal; no secret', async () => {
   const lab = await startLab();
   try {
     const res = await lab.call('GET', '/api/config');
