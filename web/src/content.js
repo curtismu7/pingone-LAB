@@ -22,7 +22,7 @@ export const SPEC = {
   signin: {
     refs: [{ label: 'OpenID Connect Core 1.0', url: OIDC_CORE }],
     solves: 'Signs a person in from inside your own app, without sending the browser to a login page: PingOne returns the sign-in as JSON (response_mode=pi.flow) and the app relays each step.',
-    example: 'A mobile banking app or a command-line tool draws its own login screen and still ends up with an ID token PingOne verified.',
+    example: 'A mobile app or a command-line tool draws its own login screen and still ends up with an ID token PingOne verified.',
     agents: 'An agent that runs where no browser can redirect can still learn, from a verified ID token, exactly who it acts for.',
   },
   pkce: {
@@ -34,7 +34,7 @@ export const SPEC = {
   par: {
     refs: [RFC(9126)],
     solves: 'Moves the authorization request out of the browser address bar: the client posts it over a back channel and gets a short-lived request_uri to put in the browser request instead.',
-    example: 'A payment app pushes the amount and payee in the request, so neither the user nor a browser extension can edit them in the URL.',
+    example: 'A client app pushes the details of a transaction in the request, so neither the user nor a browser extension can edit them in the URL.',
     agents: 'What an agent asks for (scopes, details) cannot be read or changed on its way through the person\'s browser.',
   },
   jar: {
@@ -46,7 +46,7 @@ export const SPEC = {
   clientCredentials: {
     refs: [RFC(6749, 'RFC 6749 section 4.4', '#section-4.4')],
     solves: 'Gives an application an access token for itself, using its own credentials, with no user involved.',
-    example: 'A nightly job calls an internal orders API on behalf of the company, not of any one employee.',
+    example: 'A nightly job calls an internal API on behalf of the company, not of any one employee.',
     agents: 'This is the agent\'s own identity for work it does on its own account, kept apart from tokens that act for a person.',
   },
   lifecycle: {
@@ -70,13 +70,13 @@ export const SPEC = {
   ciba: {
     refs: [{ label: 'OpenID CIBA Core 1.0', url: 'https://openid.net/specs/openid-client-initiated-backchannel-authentication-core-1_0.html' }],
     solves: 'The app names a user and the identity provider asks that user to approve on their own device, over a separate channel, while the app polls for the answer.',
-    example: 'A call-centre agent starts a refund and the customer approves it with a push notification in their banking app.',
+    example: 'A call-centre agent starts a refund and the customer approves it with a push notification in their own app.',
     agents: 'Human-in-the-loop approval: an agent can pause before a risky action until the right person says yes.',
   },
   tokenExchange: {
     refs: [RFC(8693)],
     solves: 'Trades one token for another with a different audience, scope or identity, and can record who is acting on whose behalf (the act claim).',
-    example: 'A gateway swaps the user\'s token for one that is valid only at the orders service.',
+    example: 'A gateway swaps the user\'s token for one that is valid only at one downstream service.',
     agents: 'Delegation you can audit: the new token can name the agent that is working for the user.',
   },
   discovery: {

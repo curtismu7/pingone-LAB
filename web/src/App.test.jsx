@@ -102,7 +102,7 @@ describe('shelf', () => {
   it('shows the cards in the owner\'s order, with readiness and stories; no PingFederate-only card', async () => {
     mockServer(BASE_ROUTES());
     render(<App />);
-    await screen.findByText('Dana links the TV app.');
+    await screen.findByText('Emma links the check-in kiosk.');
     const titles = screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent);
     expect(titles).toEqual(['Sign in (pi.flow)', 'PKCE', 'PAR', 'Signed request object (JAR)', 'Client credentials', 'Token lifecycle: refresh, introspect, revoke',
       'Userinfo', 'Device authorization (RFC 8628)', 'CIBA (start and poll)', 'Token exchange (RFC 8693)', 'PingOne Protocol Playground']);
@@ -111,6 +111,8 @@ describe('shelf', () => {
     expect(screen.getByText('Not advertised')).toBeInTheDocument();
     await userEvent.click(screen.getByLabelText('Retail'));
     expect(await screen.findByText('Alex signs in at the screen.')).toBeInTheDocument();
+    await userEvent.click(screen.getByLabelText('Banking'));
+    expect(await screen.findByText('Dana links the TV app.')).toBeInTheDocument();
   });
 
   it('the page background is the Ping dark blue gradient from the shared box tokens, with no colour literal in app.css', () => {

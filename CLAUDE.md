@@ -5,6 +5,10 @@ document advertises), plus a Protocol Playground, run against the lab's mock Pin
 blue page background so it is never confused with the PingFederate Lab. Rules: ~/Development/STANDALONE-RULES-FOR-AGENTS.md
 and ~/Development/STANDALONE-CSS-STANDARD.md (use the standalone-demo skill). Ports 5500-5549 (default 5500).
 
+## Default story
+
+- Default story = AirGuard Airlines (fictional airline): `stories/airlines.json`, `DEFAULT_VERTICAL` is `DEFAULTS.vertical` in `server/src/customer.js`. Four packs (`airlines` default, banking, healthcare, retail); `server/test/airlineDefault.test.js` guards it. Pack text carries `{{cast.x}}` tokens only. Protocol names, scopes and the mock user `alice` stay.
+
 ## Mock and live
 
 - Mode is `mode` in the settings file (`PUT /api/mode`); unset = live when an environment is configured, else mock.

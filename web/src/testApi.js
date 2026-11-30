@@ -42,7 +42,8 @@ export const BASE_ROUTES = (issuer = ISSUER) => ({
   'GET /api/cards': { cards: CARDS },
   'GET /api/me': { signedIn: false },
   'GET /api/info': { source: 'real', realAvailable: true, realReason: null, mode: 'live', issuer },
-  'GET /api/stories': { verticals: [{ id: 'banking', label: 'Banking' }, { id: 'retail', label: 'Retail' }], default: 'banking' },
+  'GET /api/stories': { verticals: [{ id: 'airlines', label: 'Airlines' }, { id: 'banking', label: 'Banking' }, { id: 'retail', label: 'Retail' }], default: 'airlines' },
+  'GET /api/stories/airlines': { vertical: 'airlines', intro: ['AirGuard Airlines intro.'], cards: { device: 'Emma links the check-in kiosk.' } },
   'GET /api/stories/banking': { vertical: 'banking', intro: ['Harbor Mutual intro.'], cards: { device: 'Dana links the TV app.' } },
   'GET /api/stories/retail': { vertical: 'retail', intro: ['Copperline intro.'], cards: { device: 'Alex signs in at the screen.' } },
 });
