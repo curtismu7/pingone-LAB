@@ -38,8 +38,9 @@
   padding: 0 0.7rem;
   border-radius: 8px;
   /* Filled control + strong border so the controls read on any header, light or dark (owner, 2026-11-13).
-     Light: pale fill, near-black border and text. Dark: dark fill, white border and text. */
-  background: var(--surface-2);
+     Light: pale fill, near-black border and text. Dark: dark fill, white border and text.
+     The fill is --control-bg (the family control token); the fallback keeps an older standalone-ui.css working. */
+  background: var(--control-bg, var(--surface-2));
   color: var(--text);
   border: 1px solid var(--text);
   cursor: pointer;
@@ -90,7 +91,7 @@
 
 .top-menu select {
   color: var(--text);
-  background: var(--surface);
+  background: var(--control-bg, var(--surface));
 }
 
 .top-menu .top-menu__theme select {
