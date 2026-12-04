@@ -73,7 +73,7 @@ function FlowPanel({ flowId, ready, onChanged, signedInAs }) {
         {/* ui-pattern: allow P9 Run all is primary only while no sign-in is pending (run.waiting < 0); while one is, the one primary is the Credentials reopen Sign in, rendered only then. The checker cannot see that exclusion across components */}
         <button type="button" className={run.waiting >= 0 ? undefined : 'primary'} onClick={() => run.runAll(options)} disabled={run.busy || !ready || needsSignIn}>Run all</button>
         <button type="button" onClick={run.clear} disabled={run.busy}>Clear</button>
-        {!ready && <span className="hint">Not ready: see the card on the shelf for what is missing.</span>}
+        {!ready && <span className="hint">Not ready: see the card in the catalog for what is missing.</span>}
         {ready && needsSignIn && <span className="hint">Type the user who should approve, or <a href="#/run/signin">sign in</a> and leave it empty to use yourself.</span>}
       </div>
       <Steps flow={run.flow} results={run.results} waiting={run.waiting} onExecute={(i) => run.runOne(i, options)} busy={run.busy || !ready || needsSignIn} />
@@ -98,7 +98,7 @@ export default function Playground({ cards, onChanged, signedInAs = null, mock =
   const readyOf = (id) => (id === 'discovery' ? cards.find((c) => c.id === 'playground')?.ready : cards.find((c) => c.id === id)?.ready);
   return (
     <section aria-labelledby="pg-title" className="playground">
-      <p className="crumbs"><a href="#/">Shelf</a> / Playground</p>
+      <p className="crumbs"><a href="#/">Catalog</a> / Playground</p>
       <h2 id="pg-title">PingOne Protocol Playground</h2>
       <p className="explain">Every flow, step by step. Execute one step at a time or run them all; each step calls the same lab endpoint as its card, and the lab calls {mock === null ? 'PingOne' : mock ? 'the in-lab mock PingOne' : 'your PingOne'}.</p>
       <div className="pg">

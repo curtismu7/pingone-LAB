@@ -19,3 +19,20 @@ test('GET /api/shelf returns SHELF_URL (trailing slash trimmed) without a web bu
     await lab.close();
   }
 });
+
+test('GET /api/shelf is null when SHELF_URL is unset and no settings file names one (the header then shows no Shelf link)', async () => {
+  const keys = ['SHELF_URL', 'STANDALONE_ENV', 'HOME'];
+  const prev = Object.fromEntries(keys.map((k) => [k, process.env[k]]));
+  delete process.env.SHELF_URL;
+  process.env.STANDALONE_ENV = '/nonexistent/standalone.env';
+  process.env.HOME = '/nonexistent-home'; // so a developer's ~/Development/.env cannot answer
+  const lab = await startLab();
+  try {
+    const res = await lab.call('GET', '/api/shelf');
+    assert.equal(res.status, 200);
+    assert.deepEqual(res.data, { shelfUrl: null });
+  } finally {
+    for (const k of keys) { if (prev[k] === undefined) delete process.env[k]; else process.env[k] = prev[k]; }
+    await lab.close();
+  }
+});

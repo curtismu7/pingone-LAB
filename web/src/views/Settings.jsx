@@ -86,7 +86,7 @@ export default function Settings({ focus, onChanged, warnings = [] }) {
   if (!view) return <p>{status?.text || 'Loading settings...'}</p>;
   return (
     <section aria-labelledby="settings-title" className="settings">
-      <p className="crumbs"><a href="#/">Back to the shelf</a></p>
+      <p className="crumbs"><a href="#/">Back to the catalog</a></p>
       <h2 id="settings-title">Settings</h2>
       {warnings.length > 0 && (
         <ul className="points" aria-label="customer.config warnings">

@@ -161,7 +161,7 @@ describe('13. the window title names the view', () => {
     expect(viewTitle({ view: 'settings' }, CARDS, 'Lab')).toBe('Settings - Lab');
     expect(viewTitle({ view: 'run', card: 'jar' }, CARDS, 'Lab')).toBe('Signed request object (JAR) - Lab');
     expect(viewTitle({ view: 'playground' }, CARDS, 'Lab')).toBe('Protocol Playground - Lab');
-    expect(viewTitle({ view: 'shelf' }, CARDS)).toBe('Shelf - PingOne Lab');
+    expect(viewTitle({ view: 'shelf' }, CARDS)).toBe('Catalog - PingOne Lab');
     mockServer(BASE_ROUTES());
     go('#/run/jar');
     render(<App />);
