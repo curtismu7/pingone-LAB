@@ -1,6 +1,6 @@
 # PingOne LAB
 
-Every PingOne feature for apps and AI agents on one shelf, run against a simulated PingOne (Mock) or your own PingOne environment (Live).
+Every PingOne feature for apps and AI agents in one catalog, run against a simulated PingOne (Mock) or your own PingOne environment (Live).
 
 ## Tier, repo and catalog
 
@@ -17,8 +17,8 @@ Rules: `~/Development/STANDALONE-RULES-FOR-AGENTS.md` and `~/Development/STANDAL
 
 ## Default story
 
-The shelf tells its stories as **AirGuard Airlines**, a fictional airline (vertical `airlines`, the default). The Banking, Healthcare and Retail
-stories stay selectable on the shelf, or by `vertical` in `customer.config.json` (copy `customer.config.example.json`); an unknown
+The catalog tells its stories as **AirGuard Airlines**, a fictional airline (vertical `airlines`, the default). The Banking, Healthcare and Retail
+stories stay selectable in the catalog, or by `vertical` in `customer.config.json` (copy `customer.config.example.json`); an unknown
 value falls back to `airlines`. Story packs are `stories/<vertical>.json`; the protocol cards and the mock user `alice` are unchanged.
 
 ## What is simulated

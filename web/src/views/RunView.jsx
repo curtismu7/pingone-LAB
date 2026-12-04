@@ -42,7 +42,7 @@ export default function RunView({ card, story, onChanged, autoStart = false, onA
 
   return (
     <article className="run" aria-labelledby="run-title">
-      <p className="crumbs"><a href="#/">Shelf</a> / {card.title}</p>
+      <p className="crumbs"><a href="#/">Catalog</a> / {card.title}</p>
       <header className="run-head">
         <h2 id="run-title">{card.title}</h2>
         <Readiness card={card} />

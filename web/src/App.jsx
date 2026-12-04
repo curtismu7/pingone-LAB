@@ -7,6 +7,7 @@ import Playground from './views/Playground.jsx';
 import TalkTrack from './views/TalkTrack.jsx';
 import TopMenu, { applyFontSize } from "./top-menu/TopMenu.jsx";
 import VerifyMark from "./components/VerifyMark.jsx";
+import ShelfLink from "./components/ShelfLink.jsx";
 import ModeModal from "./mode-modal/ModeModal.jsx";
 
 // Hash routes: #/ (shelf), #/run/<card>, #/settings[/<section.field>], #/playground.
@@ -33,7 +34,7 @@ export function viewTitle(route, cards, name = 'PingOne Lab') {
   if (route.view === 'playground') return `Protocol Playground - ${lab}`;
   if (route.view === 'talk') return `Talk track - ${lab}`;
   if (route.view === 'run') { const card = cards.find((c) => c.id === route.card); return `${card ? card.title : 'Unknown card'} - ${lab}`; }
-  return `Shelf - ${lab}`;
+  return `Catalog - ${lab}`;
 }
 
 const THEMES = ['auto', 'light', 'dark'];
@@ -155,9 +156,9 @@ export default function App() {
           {config && <span className={`shell-badge${config.mode === 'mock' ? '' : ' shell-badge--real'}`} data-testid="mode-badge">{config.mode === 'mock' ? 'Mock' : 'Real'}</span>}
         </span>
         <nav className="shell-nav" aria-label="Main">
-          {/* A card's run page sits under the shelf, so the Shelf pill stays lit there (aria-current="true": the current
+          {/* A card's run page sits under the catalog, so the Catalog pill stays lit there (aria-current="true": the current
               section, not this exact page). */}
-          <a href="#/" aria-current={route.view === 'shelf' ? 'page' : route.view === 'run' ? 'true' : undefined}>Shelf</a>
+          <a href="#/" aria-current={route.view === 'shelf' ? 'page' : route.view === 'run' ? 'true' : undefined}>Catalog</a>
           <a href="#/playground" aria-current={route.view === 'playground' ? 'page' : undefined}>Playground</a>
           <a href="#/settings" aria-current={route.view === 'settings' ? 'page' : undefined}>Settings</a>
           <a href="#/talk" aria-current={route.view === 'talk' ? 'page' : undefined}>Talk track</a>
@@ -185,6 +186,8 @@ export default function App() {
             ? { subject: signedInAs, onSignOut: signOut }
             : { subject: null, onSignIn: signIn }}
         >
+          {/* The way back to the Demo Shelf (launcher); the lab's own home view is the Catalog. */}
+          <ShelfLink headers={{ 'x-lab-workspace': currentWorkspace() }} />
           <VerifyMark id="pingone-lab" headers={() => ({ 'x-lab-workspace': currentWorkspace() })} />
         </TopMenu>
       </header>
@@ -195,7 +198,7 @@ export default function App() {
         {route.view === 'run' && (card
           ? <RunView key={card.id} card={card} story={story?.cards?.[card.id]} onChanged={refresh} signedInAs={signedInAs}
               autoStart={card.id === 'signin' && signInRequested} onAutoStarted={() => setSignInRequested(false)} />
-          : cards.length > 0 && <p>Unknown card. <a href="#/">Back to the shelf</a></p>)}
+          : cards.length > 0 && <p>Unknown card. <a href="#/">Back to the catalog</a></p>)}
         {route.view === 'settings' && <Settings focus={route.focus} onChanged={refresh} warnings={config?.customer?.warnings || []} />}
         {route.view === 'playground' && <Playground cards={cards} onChanged={refresh} signedInAs={signedInAs} mock={config ? config.mode === 'mock' : null} />}
         {route.view === 'talk' && <TalkTrack />}

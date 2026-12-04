@@ -20,7 +20,7 @@ each card is one standard that PingOne's own discovery document advertises, run 
 screen. Secrets are blanked on the server; tokens show their decoded claims (in Mock the fake tokens are shown whole, so you can paste one into a decoder; in Live they are masked). If PingOne does not advertise it, there
 is no card."
 
-## The cards, in shelf order
+## The cards, in catalog order
 
 1. **Sign in (pi.flow).** The app draws its own sign-in; PingOne still decides. Click Run (or Sign in in the header).
    Show the first JSON (a flow with a status) and the answer after the password. Point at `COMPLETED`, then the

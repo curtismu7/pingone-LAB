@@ -131,7 +131,7 @@ describe('shelf', () => {
     expect(bar).not.toBeNull();
     expect(document.querySelector('header.top')).toBeNull();
     expect(bar.querySelector('.shell-brand h1')).toHaveTextContent('PingOne Lab');
-    expect(bar.querySelector('.shell-nav a[aria-current="page"]')).toHaveTextContent('Shelf');
+    expect(bar.querySelector('.shell-nav a[aria-current="page"]')).toHaveTextContent('Catalog');
     expect(bar.querySelector('[data-testid=top-menu]')).toHaveClass('shell-right');
     const main = document.querySelector('main');
     expect(screen.queryByTestId('banner')).toBeNull();
