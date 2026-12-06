@@ -1,8 +1,8 @@
 {
-  "name": "AirGuard Airlines Agent Lab",
+  "name": "PingAir Airlines Agent Lab",
   "tagline": "How our agents get only the access they need, proven live",
   "accent": "#0b6b6b",
   "vertical": "airlines",
   "vocabulary": { "agent": "digital assistant", "user": "passenger", "service": "loyalty desk" },
-  "cast": { "company": "AirGuard Airlines", "agent": "passenger-chat-agent" }
+  "cast": { "agent": "passenger-chat-agent" }
 }

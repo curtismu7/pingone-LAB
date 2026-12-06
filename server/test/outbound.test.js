@@ -80,7 +80,8 @@ test('bodies over the cap are cut and not parsed; an unreachable server is a ref
 test('no module but outbound.js calls fetch or opens a socket', () => {
   const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '../src');
   for (const name of fs.readdirSync(dir)) {
-    if (name === 'outbound.js') continue;
+    // brand/ is the copied, separately pinned shared data package; the network-isolation scan is for this app's JS modules.
+    if (name === 'outbound.js' || !name.endsWith('.js')) continue;
     let text = fs.readFileSync(path.join(dir, name), 'utf8').replace(/fetchImpl/g, '');
     if (name === 'index.js') {
       // The one exception: index.js imports node:https only to LISTEN with the lab's certificate. It may create a

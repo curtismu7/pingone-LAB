@@ -1,7 +1,6 @@
 {
   "label": "Airlines",
   "cast": {
-    "company": "AirGuard Airlines",
     "user": "Emma",
     "agent": "passenger-chat-agent",
     "service": "the loyalty API",
