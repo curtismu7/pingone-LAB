@@ -7,7 +7,7 @@ and ~/Development/STANDALONE-CSS-STANDARD.md (use the standalone-demo skill). Po
 
 ## Default story
 
-- Default story = AirGuard Airlines (fictional airline): `stories/airlines.json`, `DEFAULT_VERTICAL` is `DEFAULTS.vertical` in `server/src/customer.js`. Four packs (`airlines` default, banking, healthcare, retail); `server/test/airlineDefault.test.js` guards it. Pack text carries `{{cast.x}}` tokens only. Protocol names, scopes and the mock user `alice` stay.
+- Default story = PingAir Airlines (fictional airline): `stories/airlines.json`, `DEFAULT_VERTICAL` is `DEFAULTS.vertical` in `server/src/customer.js`. Four packs (`airlines` default, banking, healthcare, retail); `server/test/airlineDefault.test.js` guards it. `server/src/brand/` is an unchanged copied shared package; the airline story loader supplies `cast.company` from `AIRLINE`, and a customer's explicit `cast.company` remains an override. Pack text carries `{{cast.x}}` tokens only. Protocol names, scopes and the mock user `alice` stay.
 
 ## Mock and live
 

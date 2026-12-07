@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { VERTICALS, CAST_KEYS, DEFAULTS } from './customer.js';
+import { AIRLINE } from './brand/airlineBrand.js';
 
 // Stories as data: stories/common.json (intro and the list of cards) and one pack per vertical (cast and one story
 // line per card). Text carries {{cast.name}} tokens; rendering fails loudly on any token
@@ -28,6 +29,8 @@ export function loadStories(dir = DEFAULT_DIR) {
   const common = read('common.json');
   const packs = {};
   for (const id of VERTICALS) packs[id] = read(`${id}.json`);
+  // The JSON carries the cast, not the shared airline name. A customer's cast still overrides it in castFor().
+  packs.airlines.cast.company = AIRLINE.name;
   return { common, packs };
 }
 

@@ -17,9 +17,9 @@ Rules: `~/Development/STANDALONE-RULES-FOR-AGENTS.md` and `~/Development/STANDAL
 
 ## Default story
 
-The catalog tells its stories as **AirGuard Airlines**, a fictional airline (vertical `airlines`, the default). The Banking, Healthcare and Retail
+The catalog tells its stories as **PingAir Airlines**, a fictional airline (vertical `airlines`, the default). The Banking, Healthcare and Retail
 stories stay selectable in the catalog, or by `vertical` in `customer.config.json` (copy `customer.config.example.json`); an unknown
-value falls back to `airlines`. Story packs are `stories/<vertical>.json`; the protocol cards and the mock user `alice` are unchanged.
+value falls back to `airlines`. Story packs are `stories/<vertical>.json`; their airline company comes from the copied shared package in `server/src/brand/`. An explicit `cast.company` in the customer config still wins for a colleague's own presentation; remove that field to restore PingAir Airlines. The protocol cards and the mock user `alice` are unchanged.
 
 ## What is simulated
 

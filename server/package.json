@@ -7,7 +7,7 @@
     "node": ">=26"
   },
   "scripts": {
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js src/brand/*.test.mjs"
   },
   "dependencies": {
     "express": "^5.3.0"

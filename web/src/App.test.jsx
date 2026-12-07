@@ -6,6 +6,7 @@ import { render, screen, waitFor, within, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App, { MODE_LINES, parseRoute } from './App.jsx';
 import { mockServer, BASE_ROUTES, CARDS, ISSUER, hop } from './testApi.js';
+import { AIRLINE, findRetiredNames } from '../../server/src/brand/airlineBrand.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const go = (hash) => { window.location.hash = hash; };
@@ -99,10 +100,19 @@ describe('routes', () => {
 });
 
 describe('shelf', () => {
+  it('renders the shared airline brand and no retired airline in the actual story region', async () => {
+    mockServer(MOCK_CONFIG(BASE_ROUTES()));
+    render(<App />);
+    const region = await screen.findByRole('region', { name: 'The catalog' });
+    await waitFor(() => expect(region.querySelector('.intro')).toHaveTextContent(AIRLINE.name));
+    expect(findRetiredNames(region.textContent)).toEqual([]);
+    expect(BASE_ROUTES()['GET /api/stories/airlines'].cast.company).toBe(AIRLINE.name);
+  });
+
   it('shows the cards in the owner\'s order, with readiness and stories; no PingFederate-only card', async () => {
     mockServer(BASE_ROUTES());
     render(<App />);
-    await screen.findByText('Emma links the check-in kiosk.');
+    await screen.findByText(BASE_ROUTES()['GET /api/stories/airlines'].cards.device);
     const titles = screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent);
     expect(titles).toEqual(['Sign in (pi.flow)', 'PKCE', 'PAR', 'Signed request object (JAR)', 'Client credentials', 'Token lifecycle: refresh, introspect, revoke',
       'Userinfo', 'Device authorization (RFC 8628)', 'CIBA (start and poll)', 'Token exchange (RFC 8693)', 'PingOne Protocol Playground']);

@@ -8,7 +8,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 export const DEFAULT_CONFIG_PATH = path.join(ROOT, 'customer.config.json');
 const MAX_FILE_BYTES = 8 * 1024;
 
-// airlines is the default story (AirGuard Airlines, a fictional airline); the other three stay selectable.
+// airlines is the default story; its shared company name is supplied by brand/airlineBrand.js at the story loader.
 export const VERTICALS = ['airlines', 'banking', 'healthcare', 'retail'];
 // The text colours sitting on the accent fill: white in the light theme, near-black in the dark theme.
 const LIGHT_ON_ACCENT = '#ffffff';
